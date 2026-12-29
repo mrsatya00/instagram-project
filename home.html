@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+    <title>Instagram Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1 class="logo">Instagram</h1>
+
+        <h2 id="welcome"></h2>
+
+        <p>Welcome to Instagram!</p>
+
+        <button onclick="logout()">Logout</button>
+
+    </div>
+
+    <script>
+
+        let user = JSON.parse(localStorage.getItem("loggedInUser"));
+
+        if (!user) {
+            window.location.href = "index.html";
+        } else {
+            document.getElementById("welcome").innerText =
+                "Hello, " + user.username;
+        }
+
+        function logout() {
+
+            localStorage.removeItem("loggedInUser");
+
+            window.location.href = "index.html";
+
+        }
+
+    </script>
+
+</body>
+</html>
